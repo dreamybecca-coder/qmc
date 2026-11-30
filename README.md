@@ -1,31 +1,43 @@
 # QMC 研究协议
 
-QMC（Question · Map · Cognition）帮助你从一个陌生问题开始，选择适合的研究方法，根据证据修正判断。适用于需要比较解释、跨领域取材或持续跟进的问题。举例来说，研究一个联盟链项目时，可以分别核对谁宣布参与、谁实际使用、哪些材料能证明使用持续至今。
+**Question · Map · Cognition**
+Rebecca 开发的开放研究协议，用于带 AI Agent 进入陌生领域。它把研究中最容易被略过的几个决定写成可执行的指引：问题该怎样拆，下一份材料去哪里找，什么时候可以下判断，又该在什么情况下改判。
 
-当前试用快照为 **2026-11-23**。仓库根目录的 [SKILL.md](SKILL.md) 是入口，配套的 [references](references) 提供原典解释、经验与因果、决策与价值、跨域推演和续研记录。运行内容是 Markdown 文件，无需单独配置 API 密钥或安装 Python 包。查证外部事实时，运行环境需要能读取原始材料，或由用户提供材料。
+> 某个联盟链项目宣布“三十家机构加入”。如果你想知道一家银行去年是否持续用它办业务，再找十篇签约报道有什么用？
+> 用 QMC 做研究，第一步是发现这十篇报道即使全部属实，也回答不了你的问题。下一步该找能对应到这家银行、办理事项和时段的记录。如果只能找到平台总量，结论就停在平台这一层。
 
-## 在另一台电脑的 Codex 中安装
+**当前研究协议版本为 `2026-11-29-r3.1`。** [下载可导入的技能包](https://github.com/dreamybecca-coder/qmc/releases/download/2026-11-29-r3.1/qmc-2026-11-29-r3.1.zip) · [固定版本源码](https://github.com/dreamybecca-coder/qmc/tree/2026-11-29-r3.1)
 
-在目标电脑打开 Codex，发送以下请求即可固定安装本次快照：
+## 它怎样组织一次研究
 
-> 使用 skill-installer 从 GitHub 的 dreamybecca-coder/qmc 安装到我的用户级 skills 目录。ref 为 snapshot-2026-11-23，技能在仓库根目录（path 为 .），安装名为 qmc。
+| 环节 | 研究者和 Agent 要做的决定 | 读者得到什么 |
+| --- | --- | --- |
+| **Q · Question** | 明确谁要使用这项研究、为什么研究、要弄清哪个对象在什么时段的问题。刚入门时，可以先读一小批差异明显的材料再确定切口。 | 一个值得回答、也知道怎样着手的问题。 |
+| **M · Map** | 设计具体研究路径。领域轮廓还模糊时，用爆炸式调研边取样边建图；已有关键问题时，借鉴 OSCAR，从目标推到维度、调查对象和取证计划。动手前先试答，看看这些材料全部到手能否区分竞争解释。 | 一张能继续使用的领域地图，或一项说明该查谁、查什么、为何值得查的调查设计。 |
+| **C · Cognition** | 根据实际取得的材料回看原问题。多条分支汇到同一结论时，还要检查它们之间的关系。新证据只改变一部分认识，就只修订那一部分。 | 有出处、有适用范围、有改判条件的结论；也可能是几种仍值得并存的解释。 |
 
-也可以手动安装。下载 [QMC 试用包](https://github.com/dreamybecca-coder/qmc/releases/download/snapshot-2026-11-23/qmc-workbuddy-2026-11-23.zip)，解压到下列用户目录中新建的 qmc 文件夹：
+同一份研究可以采用几种判断办法。研究历史人物，要读作品及其语境；判断一种做法是否有效，要看可比观察；考察规则是否允许某种结果，可以推导或找反例；在几种行动之间取舍，还需知道由谁承担成本。写作、学习和决策决定交付的形态。具体的研究步骤由问题和材料决定。
 
-- macOS / Linux 使用 `~/.codex/skills/qmc/`
-- Windows 使用 `%USERPROFILE%\.codex\skills\qmc\`
-- 自定义了 `CODEX_HOME` 时使用其下的 `skills/qmc/`
+## 一个可以亲手检验的设计
 
-安装后，直接打开该目录应能看到 SKILL.md、LICENSE 和 references/。如果已经有本地修改过的同名技能，请先备份。打开新的 Codex 对话，输入：
+给口述史材料编目录时，把“访谈”和“录音”并列看起来很自然，直到一份**访谈录音**同时落进两个栏目。这是开发期间匿名评阅实际发现的问题。r3.1 把同层分类的检查写进入口。换题复测的两份答卷分别选择按“记录的活动”和“保存形式”建目录，都能安放访谈录音及其文字转写，也都识别出转写件与录音来自同一次口述。
 
-> $qmc 我想了解一个公开的联盟链案例。请分别核实参与方、实际使用证据和仍待验证的问题，并给出原始出处。
+这个结果支持一项具体能力。测试范围是所给材料、任务与执行配置。读者可以换一份既有访谈又有现场演唱的材料，亲自检验分类什么时候需要拆条、什么时候应该保留多个标签。
 
-在技能列表中确认 qmc 已被识别，再检查实际回答是否读到了来源、是否区分了公告与使用证据。
+## 安装和第一次调用
 
-## 在 WorkBuddy 中导入
+先下载本页上方的**技能包 ZIP**。包根目录含 `SKILL.md`、七份按需读取的 `references/` 文档和 `LICENSE`。运行指引为 Markdown，查外部资料时由所在客户端提供检索或文件读取能力。
 
-下载上面同一个 ZIP。在「技能 → 添加技能 → 上传技能／导入本地技能包」选择 ZIP 文件。安装后在目标专家对话中明确要求使用 QMC。专家身份由自己的专家卡管理。客户端中的导入与调用需要分别验证。[WorkBuddy 技能说明](https://www.workbuddy.ai/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills)
+- **WorkBuddy**：打开「技能 → 添加技能 → 上传技能／导入本地技能包」，选择整个 ZIP。导入后进入目标专家的对话，请它使用 QMC。[WorkBuddy 官方说明](https://www.workbuddy.ai/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills)
+- **Kimi Work 桌面端**：在安装本地技能时上传同一份 ZIP。Kimi 也支持在对话里提供开源技能的仓库 URL 安装；需要精确复现本版时选固定版本 ZIP。[Kimi 官方说明](https://www.kimi.com/features/skills)
+- **Codex**：将 ZIP 完整解压到用户技能目录下的 `qmc/`。默认位置在 macOS / Linux 为 `~/.codex/skills/qmc/`，Windows 为 `%USERPROFILE%\.codex\skills\qmc\`；自定义 `CODEX_HOME` 时使用其下的 `skills/qmc/`。如有同名本地改动先备份。在新对话里用 `$qmc` 调用。也可以请 skill-installer 从 `dreamybecca-coder/qmc` 安装，指定 ref 为 `2026-11-29-r3.1`，path 为 `.`，安装名为 `qmc`。
 
-## 项目来源和许可
+试用时，可以把这段研究委托交给 Agent：
 
-早期 QMC 受 [QBS](https://github.com/LearnPrompt/qbs) 启发。固定六阶段流程的 [v2.3 历史源码](https://github.com/dreamybecca-coder/qmc/tree/7110173092ec8d709c8eaab453a3f238ab63768c) 可供对照。项目采用 [MIT License](LICENSE)。
+> 请使用 QMC 研究一个有公开原始记录的联盟链案例。核对谁宣布参与、谁留下了实际使用证据、这些材料覆盖什么时段。给我能回到原件的位置，以及一个会让你修正判断的新证据。
+
+## 来源、版本与引用
+
+QMC 由 **Rebecca（dreamybecca-coder）** 维护。早期设计受 QBS 启发；当前版本在研究设计与建图方法上借鉴了一堂的 OSCAR 和爆炸式调研。这里的跨领域组合、取证边界与复测修订由 QMC 项目维护。[QBS](https://github.com/LearnPrompt/qbs) · [早期六阶段版本](https://github.com/dreamybecca-coder/qmc/tree/7110173092ec8d709c8eaab453a3f238ab63768c)
+
+引用本版可写作 **Rebecca（dreamybecca-coder），《QMC 研究协议（Question · Map · Cognition）》，2026-11-29-r3.1**，并附固定版本链接。项目沿用 MIT 许可；分发副本或实质部分时须保留版权及许可声明。[版本记录](https://github.com/dreamybecca-coder/qmc/releases) · [MIT License](LICENSE)
